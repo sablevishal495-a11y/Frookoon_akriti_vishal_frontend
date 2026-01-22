@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login | Frookoon</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700&family=League+Spartan:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        .login-wrapper {
+          min-height: calc(100vh - 140px);
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        }
+
+        .login-box {
+          width: 100%;
+          max-width: 420px;
+          padding: 25px;
+          background: white;
+          border-radius: 12px;
+          box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+          animation: slideUp 0.6s ease;
+        }
+
+        .login-box input,
+        .login-box select {
+          width: 100%;
+          padding: 10px;
+          margin-bottom: 15px;
+        }
+
+        .hidden { display: none; }
+
+        @keyframes slideUp {
+          from { opacity: 0; transform: translateY(20px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">
+        <img src="../assets/assets/images/logo.png">
+        <span>Frookoon</span>
+    </div>
+</header>
+
+<div class="login-wrapper">
+    <div class="login-box">
+        <h1 class="page-title">Login with OTP</h1>
+
+        <select id="role">
+            <option value="">Select Role</option>
+            <option value="user">User</option>
+            <option value="vendor">Vendor</option>
+        </select>
+
+        <input type="text" placeholder="Full Name">
+        <input type="email" placeholder="Email">
+
+        <!-- STEP 1 -->
+        <div id="step-phone">
+            <input type="tel" id="phone" placeholder="Phone Number">
+            <button type="button" class="add-btn" onclick="sendOTP()">Send OTP</button>
+        </div>
+
+        <!-- STEP 2 -->
+        <div id="step-otp" class="hidden">
+            <input type="tel" id="otp" placeholder="Enter OTP">
+            <button type="button" class="add-btn" onclick="verifyOTP()">Verify & Login</button>
+            <p style="margin-top:10px;font-size:13px;opacity:0.7;">
+                Demo OTP: <strong>123456</strong>
+            </p>
+        </div>
+    </div>
+</div>
+
+<script>
+    const DEMO_OTP = "123456";
+
+    function sendOTP() {
+      const phone = document.getElementById("phone").value;
+      const role = document.getElementById("role").value;
+
+      if (!role || !phone) {
+        alert("Please select role and enter phone number");
+        return;
+      }
+
+      alert("OTP sent successfully (Demo OTP: 123456)");
+
+      document.getElementById("step-phone").classList.add("hidden");
+      document.getElementById("step-otp").classList.remove("hidden");
+
+      localStorage.setItem("loginRole", role);
+    }
+
+    function verifyOTP() {
+      const otp = document.getElementById("otp").value;
+      const role = localStorage.getItem("loginRole");
+
+      if (otp !== DEMO_OTP) {
+        alert("Invalid OTP");
+        return;
+      }
+
+      localStorage.setItem("isLoggedIn", "true");
+      localStorage.setItem("role", role);
+
+      if (role === "vendor") {
+        window.location.href = "vendor.html";
+      } else {
+        window.location.href = "product.html";
+      }
+    }
+</script>
+
+<footer class="footer">
+    <div class="footer-content">
+        <h3>Frookoon</h3>
+        <p>Want anything? We have it all 🍎</p>
+        <p>Contact: +91 1234567890</p>
+    </div>
+</footer>
+
+</body>
+</html>
